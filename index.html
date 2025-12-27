@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Yameli ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --rosa-fuerte: #e91e63; --rosa-suave: #fff0f5; --verde-menta: #dfffe8; --celeste-claro: #e0f7fa; }
+        body { margin: 0; padding: 0; font-family: 'Nunito', sans-serif; background: linear-gradient(180deg, #ffe6e6 0%, #ffffff 100%); overflow-x: hidden; color: #444; }
+        
+        .hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart-bg { position: absolute; color: var(--rosa-fuerte); opacity: 0.3; animation: float 5s linear infinite; }
+        @keyframes float { 0% { transform: translateY(110vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+        
+        #login-screen { display: flex; justify-content: center; align-items: center; height: 100vh; background: var(--rosa-suave); position: fixed; width: 100%; z-index: 1000; }
+        .login-card { background: white; padding: 40px 30px; border-radius: 30px; text-align: center; box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15); max-width: 380px; width: 90%; border: 3px solid var(--verde-menta); }
+        .login-card h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--rosa-fuerte); margin-bottom: 25px; }
+        .login-card label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; text-align: left; padding-left: 5px; }
+        input { width: 100%; padding: 12px; border: 2px solid #ffdae9; border-radius: 15px; margin-bottom: 20px; outline: none; box-sizing: border-box; text-align: center; font-size: 1rem; }
+        .btn-enter { background: var(--rosa-fuerte); color: white; border: none; padding: 15px; border-radius: 30px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; transition: 0.3s; }
+
+        #main-content { display: none; text-align: center; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .section-love { background: white; border-radius: 25px; padding: 25px; margin-bottom: 40px; border: 1px solid #ffdae9; box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--rosa-fuerte); }
+        
+        #opened-letter { display: none; background: #fffaf0; padding: 30px; border-radius: 15px; border: 2px dashed var(--rosa-fuerte); line-height: 1.6; font-size: 1.1rem; text-align: left; }
+        
+        .timeline { position: relative; max-width: 100%; margin: 40px 0; padding-left: 40px; text-align: left; }
+        .timeline::before { content: ''; position: absolute; left: 19px; top: 0; width: 2px; height: 100%; background: var(--rosa-fuerte); }
+        .timeline-item { position: relative; margin-bottom: 30px; }
+        .timeline-item::before { content: '❤️'; position: absolute; left: -31px; top: 0; background: white; border-radius: 50%; padding: 2px; font-size: 12px; }
+        .timeline-date { font-weight: bold; color: var(--rosa-fuerte); font-size: 1.1rem; }
+        .timeline-content { background: var(--rosa-suave); padding: 15px; border-radius: 15px; margin-top: 5px; border-left: 4px solid var(--rosa-fuerte); }
+
+        .polaroid-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 20px 0; }
+        .polaroid { background: white; padding: 10px 10px 35px 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 2px; width: 42%; }
+        .polaroid img { width: 100%; height: 160px; object-fit: cover; display: block; }
+        .rot-left { transform: rotate(-3deg); }
+        .rot-right { transform: rotate(3deg); }
+
+        #music-trigger { background: var(--rosa-fuerte); color: white; padding: 15px; border-radius: 50px; margin: 20px auto; width: fit-content; cursor: pointer; font-weight: bold; display: block; border: none; box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        #game-area { width: 100%; height: 200px; background: var(--rosa-suave); border-radius: 20px; position: relative; overflow: hidden; border: 1px solid #ffdae9; margin: 15px 0; }
+        textarea { width: 100%; height: 80px; border-radius: 15px; border: 2px solid #ffdae9; padding: 10px; outline: none; resize: none; font-family: inherit; width: 100%; box-sizing: border-box; }
+        .btn-whatsapp { background: #25D366; color: white; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2>Hola, Mi Vida ❤️</h2>
+            
+            <label>¿Escribe tu nombre?</label>
+            <input type="text" id="input-name">
+            
+            <label>¿Dónde nos vimos por primera vez?</label>
+            <input type="text" id="input-place">
+            
+            <label>Nuestra fecha (dd/mm/aa)</label>
+            <input type="text" id="input-date">
+            
+            <button class="btn-enter" onclick="entrar()">Descubrir Regalo 🎁</button>
+            <p id="error-msg" style="color:#e91e63; display:none; margin-top: 15px;">Datos incorrectos, mi vida ❤️</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <h1>Feliz 1 año y 9 meses, mi vida</h1>
+        
+        <button id="music-trigger" onclick="toggleMusic()">🎵 ACTIVAR MÚSICA ❤️</button>
+
+        <div class="section-love">
+            <div id="envelope" style="font-size: 80px; cursor: pointer;" onclick="abrirCarta()">💌</div>
+            <div id="opened-letter">
+                <p><strong>Mi yamelisita.</strong></p>
+                <p>Desde que llegaste a mi vida, Todo tiene más sentido, me has ayudado a ser mejor persona, a ser mejor hijo y también mejor novio.</p>
+                <p>Sabes que te quiero mucho, tus sonrisa me da alegría para mi vida y tus abrazos es el lugar donde me siento más seguro.</p>
+                <p>Gracias por estar cada segundo a mi lado y por soportarme tanto jajaja, te quiero muchísimo mi amor 💗</p>
+                <p style="text-align: right; font-family: 'Dancing Script'; font-size: 1.8rem; color: var(--rosa-fuerte); margin-top: 20px;">- Mai</p>
+            </div>
+        </div>
+
+        <div class="section-love">
+            <h3 style="color: var(--rosa-fuerte); font-family: 'Dancing Script'; font-size: 2rem;">Nuestra Historia ✨</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">27 de Marzo, 2024</div>
+                    <div class="timeline-content">El día que todo comenzó, donde nuestras miradas se cruzaron y nuestros corazones coincidieron ❤️</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Primeros Meses</div>
+                    <div class="timeline-content">Llenos de risas, momentos divertidos y también la "vergüenza" o "timidez" jajaja</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1 Año Juntos</div>
+                    <div class="timeline-content">Un año de mucho amor, superando retos y como cualquier relación hubo sus problemas, pero lo pudimos solucionar</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Hoy (1 año y 9 meses)</div>
+                    <div class="timeline-content">Aquí estamos después de mucho seguimos juntos, superando cada obstáculo que se nos cruza en el camino y vamos por mucho más 💍</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="polaroid-container">
+            <div class="polaroid rot-left"><img src="https://i.postimg.cc/LqvvVvhr/IMG-0594-jpg.jpg"></div>
+            <div class="polaroid rot-right"><img src="https://i.postimg.cc/DJZ6psbj/IMG-0595-jpg.jpg"></div>
+            <div class="polaroid rot-left"><img src="https://i.postimg.cc/KkzfpLgH/IMG-0596-jpeg.jpg"></div>
+            <div class="polaroid rot-right"><img src="https://i.postimg.cc/7G69t7TQ/IMG-0597-jpeg.jpg"></div>
+        </div>
+
+        <div class="section-love">
+            <h3 style="color: var(--rosa-fuerte);">🎮 Minijuego "Atrapa el corazón"</h3>
+            <div id="game-area"></div>
+            <p>Corazones: <span id="score">0</span> / 10</p>
+            <button id="btn-juego" onclick="startGame()" class="btn-enter" style="width:auto; padding: 10px 30px;">¡Jugar!</button>
+        </div>
+
+        <div class="section-love">
+            <h3 style="color: var(--rosa-fuerte);">✨ Déjame un mensaje bonito</h3>
+            <textarea id="msg-text" placeholder="Escribe aquí..."></textarea>
+            <button class="btn-whatsapp" onclick="enviarWhatsapp()">Enviar a Mai 🚀</button>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/syyt3g.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function hearts(){
+            const container = document.getElementById('hearts-bg');
+            for(let i=0; i<15; i++){
+                const h = document.createElement('div');
+                h.innerHTML = '❤️'; h.className = 'heart-bg';
+                h.style.left = Math.random()*100+'vw';
+                h.style.animationDuration = (Math.random()*3+4)+'s';
+                container.appendChild(h);
+            }
+        }
+        hearts();
+
+        function entrar() {
+            const n = document.getElementById('input-name').value.toLowerCase();
+            const p = document.getElementById('input-place').value.toLowerCase();
+            const d = document.getElementById('input-date').value;
+            if(n.includes("yameli") && p.includes("rojas") && d === "27/03/24"){
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function toggleMusic() {
+            const m = document.getElementById('bg-music');
+            const btn = document.getElementById('music-trigger');
+            if (m.paused) {
+                m.play();
+                btn.innerText = "🎵 PAUSAR MÚSICA";
+                btn.style.background = "#666";
+            } else {
+                m.pause();
+                btn.innerText = "🎵 ACTIVAR MÚSICA ❤️";
+                btn.style.background = "#e91e63";
+            }
+        }
+
+        function abrirCarta() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('opened-letter').style.display = 'block';
+        }
+
+        function startGame() {
+            let s = 0; 
+            document.getElementById('score').innerText = s;
+            document.getElementById('btn-juego').style.display = 'none';
+            document.getElementById('game-area').innerHTML = '';
+            let iv = setInterval(() => {
+                if(s >= 10) { 
+                    clearInterval(iv); 
+                    document.getElementById('game-area').innerHTML = "<h3 style='margin-top:70px; color:var(--rosa-fuerte);'>Te ganaste mi corazoncito 💗</h3>";
+                    return; 
+                }
+                const h = document.createElement('div');
+                h.innerHTML = "❤️"; h.style.position = "absolute"; h.style.cursor="pointer"; h.style.fontSize="28px";
+                h.style.left = Math.random()*85+"%"; h.style.top = Math.random()*80+"%";
+                h.onclick = () => { s++; document.getElementById('score').innerText = s; h.remove(); };
+                document.getElementById('game-area').appendChild(h);
+                setTimeout(() => { if(h.parentElement) h.remove(); }, 1000);
+            }, 850);
+        }
+
+        function enviarWhatsapp() {
+            const txt = document.getElementById('msg-text').value;
+            window.open(`https://wa.me/51960910018?text=${encodeURIComponent(txt)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
